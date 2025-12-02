@@ -9,14 +9,24 @@ public class empresa {
     }
 
     public void listarFuncionarios(){
-        for(funcionario f : funcionarios){
-            System.out.println(f.getNome() + " - " + f.getCargo());
+        if (funcionarios.isEmpty()) {
+            System.out.println("Nenhum funcionário cadastrado na empresa.");
+            return;
+        } else {
+            for (funcionario f : funcionarios) {
+                System.out.println(f.getNome() + " - " + f.getClass());
+            }
         }
     }
 
     public void comecarTrabalho(){
-        for(funcionario f : funcionarios){
-            f.executarTarefa();
+        if (funcionarios.isEmpty()) {
+            System.out.println("Nenhum funcionário para trabalhar hoje!");
+            return;
+        } else {
+            for (funcionario f : funcionarios) {
+                f.executarTarefa();
+            }
         }
     }
 
